@@ -4704,7 +4704,8 @@
     fd.append('email', mail);
     fd.append('topic', topic);
     fd.append('message', msg);
-    fd.append('botcheck', f.querySelector('[name=botcheck]') ? f.querySelector('[name=botcheck]').value : '');
+    var hp = f.querySelector('[name=botcheck]');
+    if (hp && (hp.type === 'checkbox' ? hp.checked : hp.value)) fd.append('botcheck', hp.value);
     fetch(ENDPOINT, { method:'POST', body: fd })
       .then(function(r){ return r.json(); })
       .then(function(d){
